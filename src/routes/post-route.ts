@@ -1,0 +1,10 @@
+import Express = require("express");
+import { getPosts } from "../controllers/post-controller";
+import { createPosts } from "../controllers/post-controller";
+
+const router = Express.Router()
+
+router.get('/posts', getPosts)
+router.post('/posts', createPosts)
+
+export default router
