@@ -1,32 +1,46 @@
 import { Request, Response } from "express";
-import { orders, products, Order } from "../data/db";
+import { prisma } from "../data/db"; // path sesuai proyekmu
 
-let nextOrderId = 1;
-
-export const getOrders = (req: Request, res: Response) => {
-  // tambahkan relasi product info
-  const result = orders.map(o => ({
-    ...o,
-    product: products.find(p => p.id === o.productId),
-  }));
-  res.json(result);
+export const getOrders = async (req: Request, res: Response) => {
+  const orders = await prisma.order.findMany({
+    include: {
+      product: true, // supaya product detail ikut muncul
+    },
+  });
+  res.json(orders);
 };
 
-export const createOrder = (req: Request, res: Response) => {
+export const createOrder = async (req: Request, res: Response) => {
   const { productId, quantity } = req.body;
-  const product = products.find(p => p.id === productId);
+
+  // pastikan product ada
+  const product = await prisma.product.findUnique({
+    where: { id: Number(productId) },
+  });
   if (!product) return res.status(400).json({ message: "Product not found" });
 
-  const newOrder: Order = { id: nextOrderId++, productId, quantity };
-  orders.push(newOrder);
+  const newOrder = await prisma.order.create({
+    data: {
+      productId: Number(productId),
+      quantity: Number(quantity),
+    },
+  });
+
   res.status(201).json(newOrder);
 };
 
-export const deleteOrder = (req: Request, res: Response) => {
+export const deleteOrder = async (req: Request, res: Response) => {
   const id = parseInt(req.params.id!);
-  const index = orders.findIndex(o => o.id === id);
-  if (index === -1) return res.status(404).json({ message: "Order not found" });
 
-  orders.splice(index, 1);
+  const order = await prisma.order.findUnique({
+    where: { id },
+  });
+  if (!order) return res.status(404).json({ message: "Order not found" });
+
+  await prisma.order.delete({
+    where: { id },
+  });
+
   res.json({ message: "Order deleted" });
 };
+
