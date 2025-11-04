@@ -1,0 +1,11 @@
+{
+  "compilerOptions": {
+    "rootDir": "./src",
+    "module": "commonjs",
+    "target": "es2016",
+    "esModuleInterop": true, //tambahan
+    "forceConsistentCasingInFileNames": true, //tambahan
+    "strict": true,
+    "skipLibCheck": true,
+  }
+}
