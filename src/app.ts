@@ -1,8 +1,17 @@
 import express from "express";
-import router from "./routes/product";
+import productRouter from "./routes/product";
+import transferRouter from "./routes/transfer-points";
 
 const app = express();
 app.use(express.json());
+
+app.use((err:any, req:any, res:any, next:any) => {
+  console.log(err);
+  res
+  .status(err.status || 500)
+  .json({error: err.message || "internal server error"});
+  });
+
 
 // Logging middleware
 app.use((req, res, next) => {
@@ -12,7 +21,9 @@ app.use((req, res, next) => {
   next();
 });
 
-app.use('/api/v1', router); 
+app.use('/api/v1/products', productRouter);          // untuk product routes
+app.use('/api/v1', transferRouter);                 // untuk transfer points routes
+
 
 // biar muncul di terminal:
 const PORT = process.env.PORT || 3000;
@@ -24,3 +35,4 @@ app.listen(PORT, () => {
 // app.listen(process.env.PORT, () => {
 //     console.log("server is running");
 // });
+

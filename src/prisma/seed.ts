@@ -11,9 +11,9 @@ async function main() {
     //create users
     const users = await prisma.user.createMany({
         data: [
-            {name: "Alice", email: "alice@example.com"},
-            {name: "Bobby", email: "bobby@example.com"},
-            {name: "Febby", email: "febby@example.com"},
+            {name: "Alice", email: "alice@example.com", points: 800},
+            {name: "Bobby", email: "bobby@example.com", points: 1500},
+            {name: "Febby", email: "febby@example.com", points: 300},
         ],
     });
 
