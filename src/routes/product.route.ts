@@ -1,13 +1,13 @@
 import express from "express";
 import {
-  getProducts} from "../controllers/product";
+  getProducts, createProduct, getProductById, updateProduct, deleteProduct} from "../controllers/product";
 
 const router = express.Router();
 
 router.get("/", getProducts);
-// router.post("/", createProduct);
-// router.get("/:id", getProductById);
-// router.put("/:id", updateProduct);
-// router.delete("/:id", deleteProduct);
+router.post("/", createProduct);
+router.get("/:id", getProductById);
+router.put("/:id", updateProduct);
+router.delete("/:id", deleteProduct);
 
 export default router;
