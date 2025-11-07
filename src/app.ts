@@ -1,6 +1,7 @@
 import express from "express";
 import productRouter from "./routes/product";
 import transferRouter from "./routes/transfer-points";
+import authRouter from "./routes/auth"
 
 const app = express();
 app.use(express.json());
@@ -23,6 +24,7 @@ app.use((req, res, next) => {
 
 app.use('/api/v1/products', productRouter);          // untuk product routes
 app.use('/api/v1', transferRouter);                 // untuk transfer points routes
+app.use('/api/v1/auth', authRouter);               // ← auth routes
 
 
 // biar muncul di terminal:
