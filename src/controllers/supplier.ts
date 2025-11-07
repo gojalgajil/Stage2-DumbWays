@@ -3,6 +3,7 @@ import { prisma } from "../prisma/client";
 
 export const addSupplierStock = async (req: Request, res: Response, next: NextFunction) => {
   const stockList = req.body;
+  const supplierId = (req as any).user.id; // ambil dari token login
 
   try {
     const result = await prisma.$transaction(async (tx) => {

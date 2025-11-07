@@ -61,6 +61,20 @@ export const getProducts = async (req: Request, res: Response) => {
 export const createProduct = async (req: Request, res: Response) => {
   const { name, price, stock } = req.body;
 
+  // tambahan buat min.3 huruf
+    if (!name || name.trim().length < 3) {
+    return res.status(400).json({
+      message: "Product name must be at least 3 characters",
+    });
+  }
+
+    if (Number(price) < 0) {
+    return res.status(400).json({
+      message: "Price cannot be negative",
+    });
+  }
+
+
   try {
     const product = await prisma.product.create({
       data: {

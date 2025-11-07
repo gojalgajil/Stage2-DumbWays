@@ -40,7 +40,10 @@ model Supplier {
   name      String
   address   String?
   phone     String?
-  createdAt DateTime       @default(now())
+  email     String   @unique
+  password  String
+  role      String   @default("supplier")
+  createdAt DateTime @default(now())
 
   stocks    SupplierStock[]
 }

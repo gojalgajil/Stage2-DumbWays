@@ -3,7 +3,7 @@ import bodyParser from "body-parser";
 import productRoutes from "./routes/product.route";
 import supplierRoutes from "./routes/supplier"; //tambahan
 import { getPosts, getPostComments, getCommentsSummary } from "./controllers/post";
-import { errorHandler } from "./middleware/errorHandler";
+import { errorHandler } from "./middlewares/errorHandler";
 import orderRoutes from "./routes/order.route";
 
 const app = express();
