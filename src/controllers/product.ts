@@ -60,20 +60,28 @@ export const getProducts = async (req: Request, res: Response) => {
 // CREATE PRODUCT
 export const createProduct = async (req: Request, res: Response) => {
   const { name, price, stock } = req.body;
+  const image = req.file ? req.file.filename : null; // ← ambil nama file
 
-  // tambahan buat min.3 huruf
-    if (!name || name.trim().length < 3) {
+  // validasi nama minimal 3 huruf
+  if (!name || name.trim().length < 3) {
     return res.status(400).json({
       message: "Product name must be at least 3 characters",
     });
   }
 
-    if (Number(price) < 0) {
+  // validasi harga tidak boleh negatif
+  if (Number(price) < 0) {
     return res.status(400).json({
       message: "Price cannot be negative",
     });
   }
 
+  // validasi file wajib (kalau kamu mau wajibkan)
+  if (!image) {
+    return res.status(400).json({
+      message: "Product image is required",
+    });
+  }
 
   try {
     const product = await prisma.product.create({
@@ -81,16 +89,17 @@ export const createProduct = async (req: Request, res: Response) => {
         name,
         price: Number(price),
         stock: Number(stock),
+        image, // simpan nama file
       },
     });
 
-    res.status(201).json({
+    return res.status(201).json({
       message: "Product created successfully",
       data: product,
     });
   } catch (error) {
     console.error(error);
-    res.status(500).json({ message: "Failed to create product" });
+    return res.status(500).json({ message: "Failed to create product" });
   }
 };
 
