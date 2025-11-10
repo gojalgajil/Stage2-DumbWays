@@ -9,7 +9,7 @@ interface AuthResponse {
 }
 
 // REGISTER
-export async function registerUser(email: string, password: string): Promise<AuthResponse> {
+export async function registerUser(email: string, password: string, profile: string): Promise<AuthResponse> {
   // Validasi sederhana
   if (!email.match(/@/) || password.length < 6) {
     throw new Error("Invalid email or password");
@@ -26,7 +26,7 @@ export async function registerUser(email: string, password: string): Promise<Aut
 
   // Buat user baru
   const user = await prisma.user.create({
-    data: { email, password: hashed, role: "user" }, // default role
+    data: { email, password: hashed, role: "user", profile}, // default role
   });
 
   // Buat JWT token

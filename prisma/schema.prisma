@@ -12,6 +12,7 @@ datasource db {
 model User{
   id        Int     @id @default(autoincrement())
   email     String  @unique  
+  profile   String
   points    Int     @default(0)
   role      String  @default("user") //tambahan
   password  String?  @unique

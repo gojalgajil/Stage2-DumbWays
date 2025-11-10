@@ -2,6 +2,7 @@ import express from "express";
 import productRouter from "./routes/product";
 import transferRouter from "./routes/transfer-points";
 import authRouter from "./routes/auth"
+import path from "path";
 
 const app = express();
 app.use(express.json());
@@ -25,7 +26,7 @@ app.use((req, res, next) => {
 app.use('/api/v1/products', productRouter);          // untuk product routes
 app.use('/api/v1', transferRouter);                 // untuk transfer points routes
 app.use('/api/v1/auth', authRouter);               // ← auth routes
-
+app.use("/uploads", express.static(path.join(__dirname, "uploads")));
 
 // biar muncul di terminal:
 const PORT = process.env.PORT || 3000;
